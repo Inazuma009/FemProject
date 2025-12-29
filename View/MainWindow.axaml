@@ -1,0 +1,476 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:compilerservices="using:System.Runtime.CompilerServices"
+        xmlns:local="using:View"
+        xmlns:viewmodels="using:App.ViewModels"
+        x:DataType="viewmodels:MainWindowViewModel"
+        x:Class="App.MainWindow"
+        Title="App"
+        Width="1200" Height="600"
+        MinWidth="1000" MinHeight="500">
+    
+    <Grid>
+        <!-- Определение строк: Меню | Основное содержание | Статус -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>    <!-- Строка 0: Меню -->
+            <RowDefinition Height="*"/>       <!-- Строка 1: Основная область -->
+            <RowDefinition Height="Auto"/>    <!-- Строка 2: Статус -->
+        </Grid.RowDefinitions>
+        
+        <!-- ========== МЕНЮ ========== -->
+        <Menu Grid.Row="0">
+            <MenuItem Header="Файл">
+                <MenuItem Header="Новая задача" Command="{Binding NewProjectCommand}"/>
+                <MenuItem Header="Загрузить проект..." Command="{Binding LoadProjectCommand}"/>
+                <MenuItem Header="Сохранить проект..." Command="{Binding SaveProjectCommand}"/>
+                <Separator />
+                <MenuItem Header="Выход" Command="{Binding ExitCommand}"/>
+            </MenuItem>
+            <MenuItem Header="Справка">
+                <MenuItem Header="О программе" Command="{Binding AboutCommand}"/>
+            </MenuItem>
+        </Menu>
+
+        <!-- ========== ОСНОВНАЯ ОБЛАСТЬ ========== -->
+        <TabControl Grid.Row="1" Padding="10">
+            
+            <!-- Вкладка "Геометрия и сетка" -->
+            <TabItem Header="Геометрия и сетка">
+                <StackPanel Margin="10">
+                    <Border BorderBrush="LightGray" BorderThickness="1" CornerRadius="5" Margin="0,5,0,5">
+                        <StackPanel>
+                            <TextBlock Text="Область расчёта" FontWeight="Bold" Margin="5"/>
+                            <StackPanel Orientation="Horizontal" Margin="5">
+                                <StackPanel Margin="5">
+                                    <Label Content="X Min"/>
+                                    <TextBox Width="50" Text="{Binding XMin, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                </StackPanel>
+                                <StackPanel Margin="5">
+                                    <Label Content="X Max"/>
+                                    <TextBox Width="50" Text="{Binding XMax, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                </StackPanel>
+                                <StackPanel Margin="5">
+                                    <Label Content="Y Min"/>
+                                    <TextBox Width="50" Text="{Binding YMin, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                </StackPanel>
+                                <StackPanel Margin="5">
+                                    <Label Content="Y Max"/>
+                                    <TextBox Width="50" Text="{Binding YMax, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border BorderBrush="LightGray" BorderThickness="1" CornerRadius="5" Margin="0,5,0,5">
+                        <StackPanel>
+                            <TextBlock Text="Разбиение на элементы" FontWeight="Bold" Margin="5"/>
+                            <StackPanel Orientation="Horizontal" Margin="5">
+                                <StackPanel Margin="5">
+                                    <Label Content="Nx"/>
+                                    <TextBox Width="50" Text="{Binding Nx, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                </StackPanel>
+                                <StackPanel Margin="5">
+                                    <Label Content="Ny"/>
+                                    <TextBox Width="50" Text="{Binding Ny, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border BorderBrush="LightGray" BorderThickness="1" CornerRadius="5" Margin="0,5,0,5">
+                        <StackPanel>
+                            <TextBlock Text="Вариант курсового" FontWeight="Bold" Margin="5"/>
+                            <ComboBox ItemsSource="{Binding ElementTypes}" SelectedItem="{Binding SelectedElementType}" Margin="5" Width="200" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="5">
+                        <Button Content="Сохранить" Command="{Binding SaveGeometryCommand}"/>
+                        <Button Content="Загрузить" Command="{Binding LoadGeometryCommand}"/>
+                        <Button Content="Сбросить" Command="{Binding ResetGeometryCommand}"/>
+                    </StackPanel>
+                </StackPanel>
+            </TabItem>
+
+            <!-- Вкладка "Параметры задачи" -->
+            <TabItem Header="Параметры задачи">
+                <StackPanel Margin="10">
+                    <Border BorderBrush="LightGray" BorderThickness="1" CornerRadius="5" Margin="0,5,0,5">
+                        <StackPanel>
+                            <TextBlock Text="Коэффициент диффузии" FontWeight="Bold" Margin="5"/>
+                            <StackPanel Orientation="Horizontal" Margin="5">   
+                                <TextBox Width="100" Text="{Binding DiffusionCoefficients, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border BorderBrush="LightGray" BorderThickness="1" CornerRadius="5" Margin="0,5,0,5">
+                        <StackPanel>
+                            <TextBlock Text="Коэффициент гамма" FontWeight="Bold" Margin="5"/>
+                            <StackPanel Orientation="Horizontal" Margin="5">   
+                                <TextBox Width="100" Text="{Binding GammaCoefficients, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border BorderBrush="LightGray" BorderThickness="1" CornerRadius="5" Margin="0,5,0,5">
+                        <StackPanel>
+                            <TextBlock Text="Функция правой части" FontWeight="Bold" Margin="5"/>
+                            <StackPanel Orientation="Horizontal" Margin="5">   
+                                <TextBox Width="100" Text="{Binding SourceFunctions, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border BorderBrush="LightGray" BorderThickness="1" CornerRadius="5" Margin="0,5,0,5">
+                        <StackPanel>
+                            <TextBlock Text="Метод решения СЛАУ" FontWeight="Bold" Margin="5"/>
+                            <ComboBox ItemsSource="{Binding SolverMethods}" SelectedItem="{Binding SelectedSolverMethod}" Margin="5"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border BorderBrush="LightGray" BorderThickness="1" CornerRadius="5" Margin="0,5,0,5">
+                        <StackPanel>
+                            <TextBlock Text="Точность расчёта" FontWeight="Bold" Margin="5"/>
+                            <StackPanel Orientation="Horizontal" Margin="5">
+                                <Label Content="Допустимая ошибка"/>
+                                <TextBox Width="100" Text="{Binding Tolerance, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="5">
+                        <Button Content="Сохранить" Command="{Binding SaveParametersCommand}"/>
+                        <Button Content="Сбросить" Command="{Binding ResetParametersCommand}"/>
+                    </StackPanel>
+                </StackPanel>
+            </TabItem>
+
+            <!-- Вкладка "Граничные условия" -->
+            <TabItem Header="Граничные условия">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+        
+                    <!-- Панель управления -->
+                    <StackPanel Orientation="Horizontal" 
+                                Grid.Row="0"
+                                HorizontalAlignment="Right"
+                                Spacing="10">
+                        <Button Content="Добавить условие" 
+                                Command="{Binding AddConditionCommand}"
+                                Width="150"
+                                Padding="10,5"/>
+                    </StackPanel>
+        
+                    <!-- Список условий -->
+                    <Border Grid.Row="1"
+                            BorderBrush="#CCCCCC"
+                            BorderThickness="1"
+                            CornerRadius="5"
+                            Padding="5">
+            
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <ItemsControl ItemsSource="{Binding Conditions}"
+                                          Background="Transparent">
+                    
+                                <!-- Сообщение когда список пуст -->
+                                <ItemsControl.Styles>
+                                    <Style Selector="ItemsControl:empty">
+                                        <Setter Property="Template">
+                                            <ControlTemplate>
+                                                <TextBlock Text="Нет добавленных условий. Нажмите 'Добавить условие' для начала работы."
+                                                           HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center"
+                                                           Foreground="Gray"
+                                                           TextAlignment="Center"
+                                                           Margin="20"/>
+                                            </ControlTemplate>
+                                        </Setter>
+                                    </Style>
+                                </ItemsControl.Styles>
+                    
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Padding="15" 
+                                                Margin="0,0,0,10" 
+                                                BorderBrush="#DDDDDD" 
+                                                BorderThickness="1"
+                                                CornerRadius="5"
+                                                Background="#F9F9F9">
+                                
+                                            <Grid ColumnDefinitions="Auto,*,Auto" 
+                                                  RowDefinitions="Auto,Auto,Auto" 
+                                                  RowSpacing="10">
+                                    
+                                                <!-- Строка 1: Выбор типа -->
+                                                <TextBlock Text="Тип условия:" 
+                                                           VerticalAlignment="Center"
+                                                           Grid.Row="0" Grid.Column="0"
+                                                           Margin="0,0,15,0"/>
+                                    
+                                                <ComboBox ItemsSource="{Binding AvailableConditionTypes}"
+                                                          SelectedItem="{Binding ConditionTypeString, Mode=TwoWay}"
+                                                          Width="160"
+                                                          Grid.Row="0" Grid.Column="1">
+                                                    <ComboBox.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <TextBlock Text="{Binding}"/>
+                                                        </DataTemplate>
+                                                    </ComboBox.ItemTemplate>
+                                                </ComboBox>
+                                    
+                                                <!-- Кнопка удаления -->
+                                                <Button Content="Удалить" 
+                                                        Command="{Binding $parent[ItemsControl].DataContext.RemoveConditionCommand}"
+                                                        CommandParameter="{Binding}"
+                                                        Grid.Row="0" Grid.Column="2"
+                                                        Width="80"
+                                                        Background="#FF4444"
+                                                        Foreground="White"
+                                                        Margin="10,0,0,0"/>
+                                    
+                                                <!-- Строка 2: Первое поле ввода -->
+                                                <StackPanel Grid.Row="1" 
+                                                            Grid.Column="1" 
+                                                            Grid.ColumnSpan="2"
+                                                            IsVisible="{Binding IsValueVisible}"
+                                                            Spacing="5">
+                                                    <TextBlock>
+                                                        <TextBlock.Text>
+                                                            <MultiBinding StringFormat="Значение:">
+                                                                <Binding Path="ConditionTypeString"/>
+                                                            </MultiBinding>
+                                                        </TextBlock.Text>
+                                                    </TextBlock>
+                                                
+                                                    <TextBox Text="{Binding Value, Mode=TwoWay}"
+                                                             MinWidth="250">
+                                                        <TextBox.Watermark>
+                                                            <MultiBinding StringFormat="Введите значение для типа...">
+                                                                <Binding Path="ConditionTypeString"/>
+                                                            </MultiBinding>
+                                                        </TextBox.Watermark>
+                                                    </TextBox>
+                                                </StackPanel>
+                                    
+                                                <!-- Строка 3: Второе поле ввода (только для типа 3) -->
+                                                <StackPanel Grid.Row="2" 
+                                                            Grid.Column="1" 
+                                                            Grid.ColumnSpan="2"
+                                                            IsVisible="{Binding IsValue2Visible}"
+                                                            Spacing="5">
+                                                    <TextBlock Text="Второе значение:"/>
+                                                    <TextBox Text="{Binding Value2, Mode=TwoWay}"
+                                                             Watermark="Введите второе значение..."
+                                                             MinWidth="250"/>
+                                                </StackPanel>
+                                    
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                    
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Border>
+        
+                    <!-- Статистика внизу -->
+                    <StackPanel Grid.Row="2" 
+                                Orientation="Horizontal" 
+                                HorizontalAlignment="Right"
+                                Margin="0,10,0,0">
+                        <TextBlock Text="Всего условий: "/>
+                        <TextBlock Text="{Binding ConditionsCount}" 
+                                   FontWeight="Bold"
+                                   Margin="5,0,0,0"/>
+                    </StackPanel>
+        
+                </Grid>
+            </TabItem>
+
+            <!-- Вкладка "Решение" -->
+            <TabItem Header="Решение">
+                <StackPanel Margin="20" Spacing="15">
+        
+                    <!-- Кнопки управления -->
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Button Content="Запустить расчет" 
+                                Command="{Binding CalculateCommand}"
+                                Width="140"/>
+            
+                        <Button Content="Сбросить результаты" 
+                                Command="{Binding ResetResultsCommand}"
+                                Width="170"
+                                Padding="10,5"
+                                Background="Transparent"
+                                BorderBrush="#FF4444"
+                                Foreground="#FF4444"/> 
+                    </StackPanel>
+
+                    <!-- Результаты -->
+                    <Border BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="5" Padding="15">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="Результаты:" 
+                                       FontWeight="Bold"/>
+                            
+                            <TextBlock Text="{Binding Residual, StringFormat='Невязка: {0:E4}'}"/>
+                            <TextBlock Text="{Binding IterationCount, StringFormat='Число итераций: {0}'}"/>
+                            <TextBlock Text="{Binding CalculationTime, StringFormat='Время: {0:hh\\:mm\\:ss\\.fff}'}"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Прогресс -->
+                    <TextBlock Text="{Binding CalculationStatus}"/>
+
+                </StackPanel>
+            </TabItem>
+            
+            <!-- Вкладка "Результаты" -->
+            <TabItem Header="Результаты">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Область графика -->
+                    <Border Grid.Row="0"
+                            BorderBrush="#CCCCCC" 
+                            BorderThickness="1"
+                            CornerRadius="5"
+                            Background="White"
+                            Margin="0,0,0,10"
+                            ClipToBounds="True">
+            
+                        <!-- Контейнер графика -->
+                        <Grid x:Name="GraphArea"
+                              Background="White">
+                
+                            <!-- Сообщение при отсутствии данных -->
+                            <Border x:Name="NoDataMessage"
+                                    Background="#F8F8F8"
+                                    Opacity="0.9"
+                                    CornerRadius="5"
+                                    Padding="20"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    BorderBrush="#CCCCCC"
+                                    BorderThickness="1"
+                                    IsVisible="{Binding !HasResults}">
+                                <StackPanel>
+                                    <TextBlock Text="📊" 
+                                               FontSize="24"
+                                               HorizontalAlignment="Center"
+                                               Margin="0,0,0,10"/>
+                                    <TextBlock Text="Нет данных для отображения" 
+                                               FontWeight="Bold"
+                                               HorizontalAlignment="Center"/>
+                                    <TextBlock Text="Запустите расчет во вкладке 'Решение'" 
+                                               HorizontalAlignment="Center"
+                                               FontSize="12"
+                                               Foreground="Gray"/>
+                                </StackPanel>
+                            </Border>
+                
+                            <!-- Основной график (виден при наличии результатов) -->
+                            <Canvas x:Name="GraphCanvas"
+                                    Width="800"
+                                    Height="600"
+                                    Background="White"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    IsVisible="{Binding HasResults}">
+                    
+                                <Canvas.RenderTransform>
+                                    <TransformGroup>
+                                        <ScaleTransform ScaleX="1" ScaleY="1"/>
+                                        <TranslateTransform X="0" Y="0"/>
+                                    </TransformGroup>
+                                </Canvas.RenderTransform>
+                    
+                                <!-- Здесь будет динамически отрисовываться график -->
+                                
+                            </Canvas>
+                
+                        </Grid>
+            
+                    </Border>
+
+                    <!-- Панель управления -->
+                    <Border Grid.Row="1"
+                            BorderBrush="#E0E0E0"
+                            BorderThickness="1"
+                            CornerRadius="5"
+                            Padding="10">
+            
+                        <DockPanel>
+                
+                            <!-- Левая часть: управление масштабом -->
+                            <StackPanel DockPanel.Dock="Left" 
+                                        Orientation="Horizontal">
+                                <StackPanel.Spacing>10</StackPanel.Spacing>
+                    
+                                <StackPanel Orientation="Horizontal" 
+                                            VerticalAlignment="Center">
+                                    <StackPanel.Spacing>5</StackPanel.Spacing>
+                                    <Button Content="➕" 
+                                            Width="30"
+                                            Command="{Binding ZoomInCommand}"
+                                            IsEnabled="{Binding HasResults}"/>
+                                    <TextBlock Text="{Binding ZoomLevel, StringFormat='{}{0:F0}%'}" 
+                                               Width="50"
+                                               TextAlignment="Center"
+                                               VerticalAlignment="Center"/>
+                                    <Button Content="➖" 
+                                            Width="30"
+                                            Command="{Binding ZoomOutCommand}"
+                                            IsEnabled="{Binding HasResults}"/>
+                                </StackPanel>
+                    
+                                <Button Content="⟲ Сбросить вид" 
+                                        Width="100"
+                                        Padding="8,4"
+                                        Command="{Binding ResetViewCommand}"
+                                        IsEnabled="{Binding HasResults}"/>
+                    
+                            </StackPanel>
+                
+                            <!-- Правая часть: другие действия -->
+                            <StackPanel DockPanel.Dock="Right" 
+                                        Orientation="Horizontal">
+                                <StackPanel.Spacing>10</StackPanel.Spacing>
+                    
+                                <Button Content="💾 Экспорт" 
+                                        Width="100"
+                                        Padding="8,4"
+                                        Command="{Binding ExportToCsvCommand}"
+                                        IsEnabled="{Binding HasResults}"/>
+                            </StackPanel>
+                
+                        </DockPanel>
+            
+                    </Border>
+
+                </Grid>
+            </TabItem>
+            
+        </TabControl>
+
+        <!-- ========== СТАТУС ========== -->
+        <Border Grid.Row="2"
+                Background="#f0f0f0"
+                Height="25"
+                Padding="10,0">
+            <Grid>
+                <TextBlock Text="{Binding StatusMessage}" 
+                           VerticalAlignment="Center" 
+                           FontSize="12"/>
+            </Grid>
+        </Border>
+        
+    </Grid>
+</Window>

@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="HermiteRectangleTest/HermiteRectangleTest.csproj" />
+  <Project Path="HierarichalQuadraticTriangleTest(Mine)/HierarichalQuadraticTriangleTest(Mine).csproj" Id="908c63b0-0763-4123-afa2-a7affd53cbb3" />
+  <Project Path="main/main.csproj" />
+  <Project Path="Model/Model.csproj" />
+  <Project Path="View/View.csproj" />
+  <Project Path="ViewModel/ViewModel.csproj" />
+</Solution>
